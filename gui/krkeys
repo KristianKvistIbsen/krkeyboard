@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Starts the krkeyboard GUI, fetching what it needs the first time.
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+[[ -x "$here/.deps/venv/bin/python" && -x "$here/.deps/toolchain/bin/arm-none-eabi-gcc" ]] || "$here/setup.sh"
+cd "$here"
+exec .deps/venv/bin/python -c 'import sys; from krk.app import main; sys.exit(main())' "$@"
